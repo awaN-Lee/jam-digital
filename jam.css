@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Jam Digital Weton Jawa</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px #00ffcc;
+    }
+
+    .jam {
+        font-size: 55px;
+        font-weight: bold;
+        color: #00ffcc;
+    }
+
+    .tanggal {
+        margin-top: 15px;
+        font-size: 20px;
+    }
+
+    /* Karakter */
+    .woody, .buzz {
+        position: absolute;
+        width: 120px;
+        animation: floating 3s ease-in-out infinite;
+    }
+
+    .woody {
+        left: -130px;
+        top: 20px;
+    }
+
+    .buzz {
+        right: -130px;
+        bottom: 20px;
+    }
+
+    @keyframes floating {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Karakter -->
+    <img class="woody" src="https://i.imgur.com/6X4ZQZQ.png" alt="Woody">
+    <img class="buzz" src="https://i.imgur.com/3ZQ3ZQh.png" alt="Buzz Lightyear">
+
+    <!-- Jam -->
+    <div class="jam" id="jam"></div>
+    <div class="tanggal" id="tanggal"></div>
+</div>
+
+<script>
+function updateJam() {
+    const sekarang = new Date();
+
+    let jam = sekarang.getHours().toString().padStart(2, '0');
+    let menit = sekarang.getMinutes().toString().padStart(2, '0');
+    let detik = sekarang.getSeconds().toString().padStart(2, '0');
+
+    document.getElementById("jam").innerHTML = `${jam}:${menit}:${detik}`;
+
+    const hariMasehi = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+                   "Juli","Agustus","September","Oktober","November","Desember"];
+    const hariJawa = ["Legi","Pahing","Pon","Wage","Kliwon"];
+
+    let selisihHari = Math.floor(sekarang.getTime() / 86400000);
+    let pasaran = hariJawa[selisihHari % 5];
+
+    let hari = hariMasehi[sekarang.getDay()];
+    let tgl = sekarang.getDate();
+    let bln = bulan[sekarang.getMonth()];
+    let thn = sekarang.getFullYear();
+
+    document.getElementById("tanggal").innerHTML =
+        `${hari} ${pasaran}, ${tgl} ${bln} ${thn}`;
+}
+
+setInterval(updateJam, 1000);
+updateJam();
+</script>
+
+</body>
+</html>
